@@ -11,6 +11,7 @@ A single pull request can look 100% innocent to a human reviewer while carrying 
 - **RED MicroVM Run (`183ms`):** [Chainbox Console — Caught & Decoded `AS-UNI-001`](https://chainbox-console.chainguard.app/org/fb1b0b4ea33371c7f08f7c7a59613ab30a3e61b2/runs/9ce204d5-5a67-4bb0-b5dd-fb57fc34ec3c/workflowRuns/5d527ff9-d7a5-462a-b1b6-9a55d46b45e8?expandLogs=true&job=agent-shield)
 - **GREEN MicroVM Run (`4s`):** [Chainbox Console — Passed After Cleanup](https://chainbox-console.chainguard.app/org/fb1b0b4ea33371c7f08f7c7a59613ab30a3e61b2/runs/2c3fdaa9-a0a9-407b-9acf-00749e448105)
 - **Live Payload Inspector (Firedrill Side Track):** [https://kalyan-1845.github.io/agent-shield/](https://kalyan-1845.github.io/agent-shield/)
+- **Firedrill AI User Report (3/3 completed, 0 friction, 2/2 evals):** [Open Public Firedrill Run](https://app.firedrill.run/s/TdjNza4e_Cjccw-WS3yrP5L1qHGMRCkM)
 - **Blog Post Draft & Demo Script:** [`docs/BLOG_POST.md`](./docs/BLOG_POST.md) · [`docs/DEMO_SCRIPT.md`](./docs/DEMO_SCRIPT.md)
 
 ---

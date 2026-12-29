@@ -86,5 +86,6 @@ cd /path/to/your-repo && chainctl checks validate .
 - **Repo:** https://github.com/kalyan-1845/agent-shield
 - **Live Inspector:** https://kalyan-1845.github.io/agent-shield/
 - **Best Save PR:** https://github.com/kalyan-1845/agent-shield/pull/1
+- **Firedrill AI User Report:** https://app.firedrill.run/s/TdjNza4e_Cjccw-WS3yrP5L1qHGMRCkM
 
 *License: MIT — Bhoompally Kalyan Reddy*
