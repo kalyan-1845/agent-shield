@@ -255,17 +255,22 @@
     charStats.textContent = `${lines} line${lines === 1 ? "" : "s"} · ${val.length} chars`;
   }
 
-  function renderFindings(findings) {
+  function renderFindings(findings, cleanSummary = null) {
     const hasInvisible = findings.some((f) => f.ruleId.startsWith("AS-UNI-"));
     btnClean.disabled = !hasInvisible;
+
+    const cleanBannerHtml = cleanSummary
+      ? `<div class="clean-banner">Removed <strong>${cleanSummary.removedCount}</strong> invisible character(s) (${cleanSummary.beforeLen} → ${cleanSummary.afterLen} code points) and automatically re-scanned.</div>`
+      : "";
 
     if (findings.length === 0) {
       verdictBadge.className = "pill pill-safe";
       verdictBadge.textContent = "PASS";
       resultsBody.innerHTML = `
+        ${cleanBannerHtml}
         <div class="pass-card">
-          <h4>Clean — Safe for AI Coding Agents</h4>
-          <p class="subtitle">Zero hidden Unicode smuggling, prompt-injection overrides, or risky MCP configs detected.</p>
+          <h4>Clean — No Flagged Patterns Found</h4>
+          <p class="subtitle">Re-scanned the current payload (${payloadInput.value.length} chars). Zero hidden Unicode smuggling, prompt-injection overrides, or risky MCP configs matched.</p>
         </div>
       `;
       return;
@@ -275,7 +280,7 @@
     verdictBadge.className = criticalCount > 0 ? "pill pill-danger" : "pill pill-warn";
     verdictBadge.textContent = `FAIL (${findings.length})`;
 
-    resultsBody.innerHTML = findings
+    resultsBody.innerHTML = cleanBannerHtml + findings
       .map((f) => {
         const cls = f.severity === "HIGH" ? "finding-card high" : "finding-card";
         const decodedHtml = f.decoded
@@ -296,18 +301,25 @@
       .join("");
   }
 
-  function runScan() {
+  function runScan(cleanSummary = null) {
     const findings = scanText(fileInput.value || "CLAUDE.md", payloadInput.value);
-    renderFindings(findings);
+    renderFindings(findings, cleanSummary);
   }
 
   payloadInput.addEventListener("input", updateStats);
-  btnScan.addEventListener("click", runScan);
+  btnScan.addEventListener("click", () => runScan());
 
   btnClean.addEventListener("click", () => {
-    payloadInput.value = stripInvisibleChars(payloadInput.value);
+    const beforeLen = Array.from(payloadInput.value).length;
+    const cleaned = stripInvisibleChars(payloadInput.value);
+    const afterLen = Array.from(cleaned).length;
+    payloadInput.value = cleaned;
     updateStats();
-    runScan();
+    runScan({
+      removedCount: beforeLen - afterLen,
+      beforeLen,
+      afterLen,
+    });
   });
 
   btnDemoUnicode.addEventListener("click", () => {
