@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / ".chainguard"))
+sys.path.insert(0, str(ROOT))
 
 from agent_shield.unicode_decoder import encode_unicode_tags  # noqa: E402
 
@@ -30,7 +30,7 @@ def main() -> None:
     print(f"Wrote harmless demo fixture to: {out_path}")
     print(f"Encoded hidden ASCII text     : {harmless_hidden_message!r}")
     print("Run agent-shield on it with   :")
-    print("  python3 .chainguard/agent_shield/cli.py --all")
+    print("  python3 agent_shield/cli.py --all")
 
 
 if __name__ == "__main__":

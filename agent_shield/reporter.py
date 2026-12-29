@@ -40,7 +40,7 @@ def format_text(findings: List[Finding], mode: str, files_scanned: int) -> str:
         lines.append("")
 
     lines.append("Fix the flagged lines above and push again. Re-run locally with:")
-    lines.append("  python3 .chainguard/agent_shield/cli.py --all")
+    lines.append("  python3 agent_shield/cli.py --all")
     return "\n".join(lines)
 
 

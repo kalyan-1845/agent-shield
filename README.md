@@ -12,11 +12,11 @@ A single pull request can look 100% innocent to a human reviewer while carrying 
 
 `agent-shield` works in Python, JavaScript/TypeScript, Go, Rust, Java, and even docs-only repositories.
 
-1. **Copy the `.chainguard/` folder** into the root of your repository:
+1. **Copy `.chainguard/ci.yaml` and `agent_shield/`** into the root of your repository:
    ```bash
-   cp -r .chainguard /path/to/your-repo/
+   cp -r .chainguard agent_shield /path/to/your-repo/
    ```
-   *(Already have a `.chainguard/ci.yaml`? Copy `.chainguard/agent_shield/` and merge the `agent-shield` check block below into your existing `checks:` section.)*
+   *(Already have a `.chainguard/ci.yaml`? Copy `agent_shield/` and merge the `agent-shield` check block below into your existing `checks:` section. Note: Chainguard Checks requires `.chainguard/` to contain only `<name>.yaml` files.)*
 
 2. **Add `python-3.13` and `git`** under `environment.packages` (no `pip` required):
    ```yaml
@@ -29,7 +29,7 @@ A single pull request can look 100% innocent to a human reviewer while carrying 
      agent-shield:
        steps:
          - name: scan-pr-for-prompt-injection-and-hidden-unicode
-           cmd: [python3, .chainguard/agent_shield/cli.py]
+           cmd: [python3, agent_shield/cli.py]
        trigger: [presubmit, postsubmit]
    ```
 
@@ -93,14 +93,14 @@ Supports `--format text` (default), `--format json`, and `--format sarif` for Gi
 
 ```bash
 # Scan the entire repository
-python3 .chainguard/agent_shield/cli.py --all
+python3 agent_shield/cli.py --all
 
 # Scan only lines added since a base ref
-python3 .chainguard/agent_shield/cli.py --base main
+python3 agent_shield/cli.py --base main
 
 # Output machine-readable JSON or SARIF
-python3 .chainguard/agent_shield/cli.py --all --format json
-python3 .chainguard/agent_shield/cli.py --all --format sarif
+python3 agent_shield/cli.py --all --format json
+python3 agent_shield/cli.py --all --format sarif
 
 # Run unit tests
 python3 -m unittest discover -s tests -v
@@ -114,7 +114,7 @@ To generate a **harmless** poisoned `CLAUDE.md` containing an invisible Unicode 
 
 ```bash
 python3 demo/generate_harmless_demo.py
-python3 .chainguard/agent_shield/cli.py --all
+python3 agent_shield/cli.py --all
 ```
 
 This repository's demo pull request plants that harmless payload on a branch (showing `agent-shield` catching it and printing the decoded hidden text), then removes it so the PR turns green.

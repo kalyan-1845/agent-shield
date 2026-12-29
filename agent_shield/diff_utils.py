@@ -141,8 +141,8 @@ def should_skip_path(rel_path: str) -> bool:
         return True
     if Path(normalized).suffix.lower() in BINARY_EXTENSIONS:
         return True
-    # Avoid self-flagging agent-shield's own rules/tests/demo generator if copied inside .chainguard.
-    if normalized.startswith(".chainguard/agent_shield/"):
+    # Avoid self-flagging agent-shield's own package files.
+    if normalized.startswith("agent_shield/"):
         return True
     return False
 
