@@ -1,0 +1,10 @@
+version: 1
+environment:
+  packages:
+    - python-3.13
+    - git
+checks:
+  agent-shield:
+    script: |
+      python3 .chainguard/agent_shield/cli.py
+    trigger: [presubmit, postsubmit]
