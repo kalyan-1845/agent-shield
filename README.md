@@ -27,8 +27,9 @@ A single pull request can look 100% innocent to a human reviewer while carrying 
        - git
    checks:
      agent-shield:
-       script: |
-         python3 .chainguard/agent_shield/cli.py
+       steps:
+         - name: scan-pr-for-prompt-injection-and-hidden-unicode
+           cmd: [python3, .chainguard/agent_shield/cli.py]
        trigger: [presubmit, postsubmit]
    ```
 

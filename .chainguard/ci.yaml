@@ -5,6 +5,7 @@ environment:
     - git
 checks:
   agent-shield:
-    script: |
-      python3 .chainguard/agent_shield/cli.py
+    steps:
+      - name: scan-pr-for-prompt-injection-and-hidden-unicode
+        cmd: [python3, .chainguard/agent_shield/cli.py]
     trigger: [presubmit, postsubmit]
