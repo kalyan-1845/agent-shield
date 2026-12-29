@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 from typing import List, Optional
 
-# Ensure direct execution via `python3 .chainguard/agent_shield/cli.py` works cleanly.
+# Ensure direct execution via `python3 agent_shield/cli.py` works cleanly.
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 

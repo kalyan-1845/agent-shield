@@ -7,5 +7,5 @@ checks:
   agent-shield:
     steps:
       - name: scan-pr-for-prompt-injection-and-hidden-unicode
-        cmd: [python3, .chainguard/agent_shield/cli.py]
+        cmd: [python3, agent_shield/cli.py]
     trigger: [presubmit, postsubmit]
