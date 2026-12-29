@@ -120,6 +120,18 @@ This repository's demo pull request plants that harmless payload on a branch (sh
 
 ---
 
+## Interactive Payload Inspector (Firedrill Side Track)
+
+Open [`web/index.html`](./web/index.html) (or deploy `web/` to GitHub Pages / Vercel) to paste any `CLAUDE.md`, `AGENTS.md`, `README.md`, `.cursorrules`, or `.mcp.json` snippet and:
+
+- Load a **harmless hidden Unicode Tag attack** with 1 click
+- Reveal & decode the invisible payload live in the browser
+- Click **Auto-Clean Invisible Chars** and re-scan to watch it turn **PASS**
+
+Runs 100% client-side with zero backend and zero data leaving your browser.
+
+---
+
 ## Project Structure
 
 ```text
@@ -132,6 +144,10 @@ agent-shield/
 │       ├── rules.py               # Prompt-injection, agent config & MCP rules
 │       ├── unicode_decoder.py     # Unicode Tag decoder + BiDi / zero-width scanner
 │       └── reporter.py            # Human/agent text, JSON, and SARIF formatters
+├── web/
+│   ├── index.html                 # Dark-mode Payload Inspector UI
+│   ├── styles.css
+│   └── app.js                     # 100% client-side scanner & auto-cleaner
 ├── demo/
 │   ├── clean/CLAUDE.md
 │   └── generate_harmless_demo.py

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>agent-shield — Payload Inspector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">🛡️</span>
+        <div>
+          <h1>agent-shield</h1>
+          <p class="subtitle">Zero-Network Prompt-Injection &amp; Invisible Unicode Firewall</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="pill pill-safe">100% Client-Side</span>
+        <a class="btn btn-ghost" href="https://github.com/kalyan-1845/agent-shield" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-heading">
+      <h2 id="hero-heading">Catch hidden attacks <span>before AI coding agents read them</span>.</h2>
+      <p>
+        Paste any <code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>README.md</code>, <code>.cursorrules</code>, or <code>.mcp.json</code> snippet below.
+        <code>agent-shield</code> reveals invisible Unicode smuggling, Trojan Source BiDi characters, prompt overrides, and risky MCP configs — right in your browser.
+      </p>
+    </section>
+
+    <section class="workspace" aria-label="Payload Inspector">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="file-controls">
+            <label for="filename-input" class="sr-only">Filename</label>
+            <input id="filename-input" type="text" value="CLAUDE.md" aria-label="Filename to inspect" />
+          </div>
+          <div class="toolbar">
+            <button id="btn-demo-unicode" type="button" class="btn btn-secondary">Load Hidden Attack Demo</button>
+            <button id="btn-demo-mcp" type="button" class="btn btn-secondary">Load MCP Risk Demo</button>
+            <button id="btn-clear" type="button" class="btn btn-ghost">Clear</button>
+          </div>
+        </div>
+
+        <label for="payload-input" class="sr-only">Paste file content to scan</label>
+        <textarea
+          id="payload-input"
+          spellcheck="false"
+          placeholder="Paste CLAUDE.md, README.md, .cursorrules, or .mcp.json content here..."
+        ></textarea>
+
+        <div class="panel-footer">
+          <div class="status-hint" id="char-stats">0 lines · 0 characters</div>
+          <div class="action-group">
+            <button id="btn-clean" type="button" class="btn btn-outline" disabled>Auto-Clean Invisible Chars</button>
+            <button id="btn-scan" type="button" class="btn btn-primary">Scan Payload</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="panel results-panel" aria-live="polite">
+        <div class="panel-header">
+          <h3>Scan Results</h3>
+          <span id="verdict-badge" class="pill pill-idle">Ready</span>
+        </div>
+
+        <div id="results-body" class="results-body">
+          <div class="empty-state">
+            <p class="empty-title">No scan run yet</p>
+            <p>Click <strong>Load Hidden Attack Demo</strong> and then <strong>Scan Payload</strong> to see an invisible Unicode Tag attack decoded live.</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="install-card" aria-labelledby="install-heading">
+      <div>
+        <h3 id="install-heading">Drop into any repo with Chainguard Checks</h3>
+        <p>Zero network egress. Zero pip installs. Zero API keys. Just copy one folder.</p>
+      </div>
+      <div class="code-box">
+        <code id="install-cmd">cp -r .chainguard /path/to/your-repo/ && chainctl checks validate .</code>
+        <button id="btn-copy-cmd" type="button" class="btn btn-secondary">Copy</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container site-footer">
+    <p>Built by Bhoompally Kalyan Reddy for Checkmate (WeMakeDevs × Chainguard) · MIT License</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
