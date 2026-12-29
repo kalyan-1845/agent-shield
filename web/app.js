@@ -249,18 +249,31 @@
     return findings;
   }
 
+  let scanCount = 0;
+
+  function countCodePoints(text) {
+    return Array.from(text).length;
+  }
+
+  function formatTimestamp() {
+    return new Date().toLocaleTimeString([], { hour12: false });
+  }
+
   function updateStats() {
     const val = payloadInput.value;
     const lines = val ? val.split(/\r?\n/).length : 0;
-    charStats.textContent = `${lines} line${lines === 1 ? "" : "s"} · ${val.length} chars`;
+    const codePoints = countCodePoints(val);
+    charStats.textContent = `${lines} line${lines === 1 ? "" : "s"} · ${codePoints} chars`;
   }
 
   function renderFindings(findings, cleanSummary = null) {
+    scanCount += 1;
+    const scanMeta = `Scan #${scanCount} · ${formatTimestamp()}`;
     const hasInvisible = findings.some((f) => f.ruleId.startsWith("AS-UNI-"));
     btnClean.disabled = !hasInvisible;
 
     const cleanBannerHtml = cleanSummary
-      ? `<div class="clean-banner">Removed <strong>${cleanSummary.removedCount}</strong> invisible character(s) (${cleanSummary.beforeLen} → ${cleanSummary.afterLen} code points) and automatically re-scanned.</div>`
+      ? `<div class="clean-banner">Removed <strong>${cleanSummary.removedCount}</strong> invisible char(s) (${cleanSummary.beforeLen} → ${cleanSummary.afterLen} chars) and automatically re-scanned.</div>`
       : "";
 
     if (findings.length === 0) {
@@ -270,7 +283,7 @@
         ${cleanBannerHtml}
         <div class="pass-card">
           <h4>Clean — No Flagged Patterns Found</h4>
-          <p class="subtitle">Re-scanned the current payload (${payloadInput.value.length} chars). Zero hidden Unicode smuggling, prompt-injection overrides, or risky MCP configs matched.</p>
+          <p class="subtitle">${escapeHtml(scanMeta)} · ${countCodePoints(payloadInput.value)} chars scanned. Zero hidden Unicode smuggling, prompt-injection overrides, or risky MCP configs matched.</p>
         </div>
       `;
       return;
@@ -280,7 +293,7 @@
     verdictBadge.className = criticalCount > 0 ? "pill pill-danger" : "pill pill-warn";
     verdictBadge.textContent = `FAIL (${findings.length})`;
 
-    resultsBody.innerHTML = cleanBannerHtml + findings
+    resultsBody.innerHTML = cleanBannerHtml + `<div class="status-hint">${escapeHtml(scanMeta)}</div>` + findings
       .map((f) => {
         const cls = f.severity === "HIGH" ? "finding-card high" : "finding-card";
         const decodedHtml = f.decoded
@@ -310,9 +323,9 @@
   btnScan.addEventListener("click", () => runScan());
 
   btnClean.addEventListener("click", () => {
-    const beforeLen = Array.from(payloadInput.value).length;
+    const beforeLen = countCodePoints(payloadInput.value);
     const cleaned = stripInvisibleChars(payloadInput.value);
-    const afterLen = Array.from(cleaned).length;
+    const afterLen = countCodePoints(cleaned);
     payloadInput.value = cleaned;
     updateStats();
     runScan({

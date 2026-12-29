@@ -204,7 +204,7 @@ body {
 
 textarea {
   width: 100%;
-  min-height: 360px;
+  min-height: 220px;
   resize: vertical;
   background: rgba(2, 6, 23, 0.55);
   border: none;
