@@ -202,17 +202,39 @@ body {
   flex-wrap: wrap;
 }
 
+.editor-wrap {
+  display: flex;
+  background: rgba(2, 6, 23, 0.55);
+  min-height: 220px;
+}
+
+.line-numbers {
+  margin: 0;
+  padding: 18px 10px 18px 14px;
+  min-width: 42px;
+  text-align: right;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: #475569;
+  border-right: 1px solid var(--border);
+  user-select: none;
+  overflow: hidden;
+  background: rgba(2, 6, 23, 0.45);
+}
+
 textarea {
+  flex: 1;
   width: 100%;
   min-height: 220px;
   resize: vertical;
-  background: rgba(2, 6, 23, 0.55);
+  background: transparent;
   border: none;
   color: var(--text);
   font-family: "JetBrains Mono", monospace;
   font-size: 0.86rem;
   line-height: 1.65;
-  padding: 18px;
+  padding: 18px 18px 18px 14px;
   outline: none;
 }
 

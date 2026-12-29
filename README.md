@@ -6,16 +6,29 @@ A single pull request can look 100% innocent to a human reviewer while carrying 
 
 `agent-shield` stops those attacks **before they ever merge into `main`** — running inside a fresh, sealed Chainguard Checks microVM with **zero network access**, **zero API keys**, and **zero external Python dependencies**.
 
+### Live Proof & Links
+- **Best Save PR (RED → GREEN):** [PR #1 — Harmless Unicode Tag Payload](https://github.com/kalyan-1845/agent-shield/pull/1)
+- **RED MicroVM Run (`183ms`):** [Chainbox Console — Caught & Decoded `AS-UNI-001`](https://chainbox-console.chainguard.app/org/fb1b0b4ea33371c7f08f7c7a59613ab30a3e61b2/runs/9ce204d5-5a67-4bb0-b5dd-fb57fc34ec3c/workflowRuns/5d527ff9-d7a5-462a-b1b6-9a55d46b45e8?expandLogs=true&job=agent-shield)
+- **GREEN MicroVM Run (`4s`):** [Chainbox Console — Passed After Cleanup](https://chainbox-console.chainguard.app/org/fb1b0b4ea33371c7f08f7c7a59613ab30a3e61b2/runs/2c3fdaa9-a0a9-407b-9acf-00749e448105)
+- **Live Payload Inspector (Firedrill Side Track):** [https://kalyan-1845.github.io/agent-shield/](https://kalyan-1845.github.io/agent-shield/)
+- **Blog Post Draft & Demo Script:** [`docs/BLOG_POST.md`](./docs/BLOG_POST.md) · [`docs/DEMO_SCRIPT.md`](./docs/DEMO_SCRIPT.md)
+
 ---
 
-## Use It in Any Repo (1 Folder Copy)
+## Use It in Any Repo (10 Seconds)
 
 `agent-shield` works in Python, JavaScript/TypeScript, Go, Rust, Java, and even docs-only repositories.
 
-1. **Copy `.chainguard/ci.yaml` and `agent_shield/`** into the root of your repository:
-   ```bash
-   cp -r .chainguard agent_shield /path/to/your-repo/
-   ```
+```bash
+# 1. Copy .chainguard/ci.yaml and agent_shield/ into your repo
+git clone --depth 1 https://github.com/kalyan-1845/agent-shield.git /tmp/agent-shield
+cp -r /tmp/agent-shield/.chainguard /tmp/agent-shield/agent_shield /path/to/your-repo/
+rm -rf /tmp/agent-shield
+
+# 2. Validate and push
+cd /path/to/your-repo
+chainctl checks validate .
+```
    *(Already have a `.chainguard/ci.yaml`? Copy `agent_shield/` and merge the `agent-shield` check block below into your existing `checks:` section. Note: Chainguard Checks requires `.chainguard/` to contain only `<name>.yaml` files.)*
 
 2. **Add `python-3.13` and `git`** under `environment.packages` (no `pip` required):

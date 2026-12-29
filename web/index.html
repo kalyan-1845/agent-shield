@@ -52,15 +52,18 @@
           </div>
         </div>
 
-        <label for="payload-input" class="sr-only">Paste file content to scan</label>
-        <textarea
-          id="payload-input"
-          spellcheck="false"
-          placeholder="Paste CLAUDE.md, README.md, .cursorrules, or .mcp.json content here..."
-        ></textarea>
+        <div class="editor-wrap">
+          <pre id="line-numbers" class="line-numbers" aria-hidden="true">1</pre>
+          <label for="payload-input" class="sr-only">Paste file content to scan</label>
+          <textarea
+            id="payload-input"
+            spellcheck="false"
+            placeholder="Paste CLAUDE.md, README.md, .cursorrules, or .mcp.json content here..."
+          ></textarea>
+        </div>
 
         <div class="panel-footer">
-          <div class="status-hint" id="char-stats">0 lines · 0 characters</div>
+          <div class="status-hint" id="char-stats">0 lines · 0 chars</div>
           <div class="action-group">
             <button id="btn-clean" type="button" class="btn btn-outline" disabled>Auto-Clean Invisible Chars</button>
             <button id="btn-scan" type="button" class="btn btn-primary">Scan Payload</button>
@@ -68,7 +71,7 @@
         </div>
       </div>
 
-      <aside class="panel results-panel" aria-live="polite">
+      <aside id="results-panel" class="panel results-panel" aria-live="polite">
         <div class="panel-header">
           <h3>Scan Results</h3>
           <span id="verdict-badge" class="pill pill-idle">Ready</span>
@@ -86,10 +89,10 @@
     <section class="install-card" aria-labelledby="install-heading">
       <div>
         <h3 id="install-heading">Drop into any repo with Chainguard Checks</h3>
-        <p>Zero network egress. Zero pip installs. Zero API keys. Just copy one folder.</p>
+        <p>Zero network egress. Zero pip installs. Zero API keys. Just copy and validate.</p>
       </div>
       <div class="code-box">
-        <code id="install-cmd">cp -r .chainguard /path/to/your-repo/ && chainctl checks validate .</code>
+        <code id="install-cmd">cp -r .chainguard agent_shield /path/to/your-repo/ && chainctl checks validate .</code>
         <button id="btn-copy-cmd" type="button" class="btn btn-secondary">Copy</button>
       </div>
     </section>
